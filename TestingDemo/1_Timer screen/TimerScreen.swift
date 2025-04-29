@@ -2,11 +2,11 @@ import SwiftUI
 
 public struct TimerScreen: View {
 	
-	
+	@StateObject private var vm = TimerScreenViewModel()
 	
 	public var body: some View {
 		ZStack {
-			Color.mint.ignoresSafeArea()
+			vm.screenColor.ignoresSafeArea()
 		}
 	}
 }

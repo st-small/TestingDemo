@@ -1,8 +1,27 @@
-//
-//  MapScreenViewModel.swift
-//  TestingDemo
-//
-//  Created by Stanly Shiyanovskiy on 29.04.2025.
-//
+import Combine
+import SwiftUI
 
-import Foundation
+public final class MapScreenViewModel: ObservableObject {
+	
+	@Published var usersGeo: Coordinate?
+	private var locationManager = GeoLocationManager()
+	
+	private var cancellables: Set<AnyCancellable> = []
+	
+	public init() {
+		locationManager.$userLocation
+			.receive(on: DispatchQueue.main)
+			.sink { [weak self] location in
+				self?.usersGeo = location
+			}
+			.store(in: &cancellables)
+	}
+	
+	public func checkUserGeoPosition() {
+//		locationManager.startLocationServices()
+	}
+	
+	public func stopObserving() {
+		locationManager.stop()
+	}
+}

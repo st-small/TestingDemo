@@ -10,7 +10,7 @@ struct MainScreenView: View {
 				)
 				
 				NavigationLink(
-					destination: { Text("Geolocation case") },
+					destination: { MapScreen() },
 					label: { Text("Geolocation case") }
 				)
 			}
