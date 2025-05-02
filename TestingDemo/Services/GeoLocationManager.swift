@@ -17,6 +17,8 @@ public struct Coordinate {
 
 public final class GeoLocationManager: NSObject, CLLocationManagerDelegate {
 	@Published var userLocation: Coordinate?
+
+	@Published
 	var isAuthorized = false
 
 	private let manager = CLLocationManager()

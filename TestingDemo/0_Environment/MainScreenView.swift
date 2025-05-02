@@ -1,24 +1,24 @@
 import SwiftUI
 
 struct MainScreenView: View {
-    var body: some View {
-        NavigationStack {
-        	Form {
+	var body: some View {
+		NavigationStack {
+			Form {
 				NavigationLink(
-					destination: { TimerScreen() },
+					destination: TimerScreen.init,
 					label: { Text("Timer case") }
 				)
-				
+
 				NavigationLink(
-					destination: { MapScreen() },
+					destination: MapScreen.init,
 					label: { Text("Geolocation case") }
 				)
 			}
 			.navigationTitle("Test cases")
-        }
-    }
+		}
+	}
 }
 
 #Preview {
-    MainScreenView()
+	MainScreenView()
 }
