@@ -3,7 +3,13 @@ import SwiftUI
 
 public final class MapScreenViewModel: ObservableObject {
 	
-	@Published var usersGeo: Coordinate?
+	@Published
+	var usersGeo: Coordinate?
+
+	var isAllowGeoLocation: Bool {
+		locationManager.isAuthorized
+	}
+
 	private var locationManager = GeoLocationManager()
 	
 	private var cancellables: Set<AnyCancellable> = []

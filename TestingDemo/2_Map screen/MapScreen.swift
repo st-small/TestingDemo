@@ -10,8 +10,22 @@ public struct MapScreen: View {
 				.ignoresSafeArea()
 			
 			VStack {
-				Text("User's geo position is:")
-					.font(.largeTitle)
+				switch vm.isAllowGeoLocation {
+					case true:
+						Text("User's geo position is:")
+							.font(.largeTitle)
+					case false:
+						VStack {
+							Text("Пользователь не предоставил доступ")
+								.font(.largeTitle)
+
+							Button {
+								// 
+							} label: {
+								Text("Перейдите в настройки")
+							}
+						}
+				}
 				
 				if let latitude = vm.usersGeo?.latitude {
 					Text("latitude: \(latitude)")
